@@ -61,7 +61,7 @@ body:not([data-s=menu]) #menu,body:not([data-s=race]):not([data-s=comp]) #hud{di
     <section id="bikep" class="hit" aria-label="Bike"><button id="prev" aria-label="Previous bike"><svg viewBox="0 0 20 20"><path d="M14 2 4 10l10 8z"/></svg></button><button id="bnameb" aria-expanded="false" aria-controls="bmore"><h2 id="bname"></h2><span id="bkind"></span></button><button id="next" aria-label="Next bike"><svg viewBox="0 0 20 20"><path d="m6 2 10 8L6 18z"/></svg></button>
       <div id="bmore" hidden><p id="bnote"></p><div id="stats"></div></div></section>
     <button id="trackb" aria-label="Choose a track"></button>
-    <div id="gow"><button id="onb">Race friends</button><button id="compb">Compound</button><button id="go">Race</button></div>
+    <div id="gow"><button id="onb">Online</button><button id="compb">Compound</button><button id="go">Race</button></div>
   </div>
 </div>
 
@@ -150,14 +150,14 @@ body:not([data-s=menu]) #menu,body:not([data-s=race]):not([data-s=comp]) #hud{di
 <div class="dlg" id="res" hidden><div class="card"><h2 id="rtitle"></h2><p id="rsub"></p><table><thead><tr><th></th><th>Rider</th><th>Time</th><th>Best lap</th></tr></thead><tbody id="rtab"></tbody></table><div class="row"><button id="again">Race again</button><button id="lbres">Leaderboard</button><button id="tomenu">Menu</button></div></div></div>
 <style>
 #online{place-items:center;z-index:5;background:rgba(17,18,22,.55)}#online label{display:grid;gap:3px;font-size:16px;margin:0 0 12px}#online input,#online select{font:700 22px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--k);background:#fff;border:2px solid var(--k);border-radius:0;height:50px;padding:0 12px;width:100%;user-select:text;-webkit-user-select:text}#online select:disabled{background:#e6e4da;opacity:1;color:var(--k)}#online :focus-visible{outline:3px solid var(--y);outline-offset:0}
-#ncode{text-transform:uppercase;letter-spacing:.12em}#nerr{background:var(--r);color:#fff;padding:9px 12px;font-size:18px}.jr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.jr label{margin:0!important}.card .bt{height:50px;background:var(--k);color:var(--w);font-size:22px;font-weight:700;padding:0 20px}.card .bt.y{background:var(--y);color:var(--k)}.card .bt:disabled{background:#c9c7bd;color:#5a5b60;cursor:default}
-#nmake{width:100%;margin-bottom:18px}.nc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}.nc span{font-size:17px}#ncodeb{font-size:52px;font-style:italic;font-weight:900;line-height:.9;letter-spacing:.05em;user-select:text;-webkit-user-select:text}
+#ncode{text-transform:uppercase;letter-spacing:.12em}#nerr{background:var(--r);color:#fff;padding:9px 12px;font-size:18px}.jr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:end}.jr label{margin:0!important}.card .bt{height:50px;background:var(--k);color:var(--w);font-size:22px;font-weight:700;padding:0 20px}.card .bt.y{background:var(--y);color:var(--k)}.card .bt:disabled{background:#c9c7bd;color:#5a5b60;cursor:default}
+#nlist{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:5px}#nlist li{display:grid;grid-template-columns:86px minmax(0,1fr) auto 78px;gap:10px;align-items:center;background:#e9e7dd;padding:0 0 0 12px;font-size:20px;height:46px}#nlist li.on{background:#fff3b0}#nlist span{font-size:17px;color:#4c4d54;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nlist em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}#nlist .bt{height:46px;padding:0;font-size:20px;background:var(--y);color:var(--k)}#nlist .bt:disabled{background:#c9c7bd;color:#5a5b60}#nstart h3{font-size:18px;font-weight:700;margin:0 0 6px}.nc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}.nc span{font-size:17px}#ncodeb{font-size:52px;font-style:italic;font-weight:900;line-height:.9;letter-spacing:.05em;user-select:text;-webkit-user-select:text}
 #nriders{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:5px}#nriders li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;background:#e9e7dd;padding:6px 12px;font-size:20px}#nriders i{width:14px;height:22px;border:1px solid var(--k)}#nriders span{font-size:16px;color:#4c4d54}#nriders.many{grid-template-columns:repeat(2,minmax(0,1fr))}#nriders.many li{padding:4px 8px;font-size:18px;gap:7px}#nriders.many span{font-size:14px}#nriders b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nr{display:grid;grid-template-columns:1fr 92px;gap:10px}#nclose{position:absolute;right:30px;top:12px;width:44px;height:44px;font-size:30px}
 #online .card{position:relative}
 </style>
-<div class="dlg" id="online" role="dialog" aria-label="Race friends online" hidden><div class="card"><button id="nclose" aria-label="Close">×</button><h2>Race friends</h2><p id="nerr" role="alert" hidden></p>
-  <div id="nstart"><label>Rider name<input id="nname" maxlength="14" autocomplete="off" spellcheck="false"></label><button class="bt y" id="nmake">Create a race</button><div class="jr"><label>Or join with a code<input id="ncode" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="bt" id="njoin">Join</button></div></div>
-  <div id="nlobby" hidden><div class="nc"><span>Race code</span><b id="ncodeb"></b><button class="bt" id="ncopy">Copy invite link</button></div><ul id="nriders"></ul><div class="nr"><label>Track<select id="ntrack"></select></label><label>Laps<select id="nlaps"><option>1</option><option>2</option><option>3</option><option>5</option></select></label></div><p id="nwait" role="status"></p><p>Online, every bike has the same power, so races are fair.</p><div class="row"><button id="nstartb">Start race</button><button id="nleave">Leave</button></div></div>
+<div class="dlg" id="online" role="dialog" aria-label="Race online" hidden><div class="card"><button id="nclose" aria-label="Close">×</button><h2>Race online</h2><p id="nerr" role="alert" hidden></p>
+  <div id="nstart"><label>Rider name<input id="nname" maxlength="14" autocomplete="off" spellcheck="false"></label><h3>Open lobbies</h3><ul id="nlist"></ul><h3>Private race with a code</h3><div class="jr"><button class="bt" id="nmake">Create</button><label><input aria-label="Race code" placeholder="Code" id="ncode" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="bt" id="njoin">Join</button></div></div>
+  <div id="nlobby" hidden><div class="nc"><span id="ncodel">Race code</span><b id="ncodeb"></b><button class="bt" id="ncopy">Copy invite link</button></div><ul id="nriders"></ul><div class="nr"><label>Track<select id="ntrack"></select></label><label>Laps<select id="nlaps"><option>1</option><option>2</option><option>3</option><option>5</option></select></label></div><p id="nwait" role="status"></p><p>Online, every bike has the same power, so races are fair.</p><div class="row"><button id="nstartb">Start race</button><button id="nleave">Leave</button></div></div>
 </div></div>
 <style>
 #gbtn{display:none;position:absolute;right:20px;top:230px;height:44px;padding:0 16px;background:rgba(17,18,22,.8);color:var(--w);font-size:19px;font-weight:700}#gbtn b{color:var(--y);margin-right:4px}#gbtn.near{background:var(--y);color:var(--k)}#gbtn.near b{color:var(--k)}
@@ -247,34 +247,34 @@ const BIKES = [
 const TRACKS = [
   { id: 'pine', name: 'Pine Hollow', blurb: 'Loamy forest flow at golden hour. Double it or triple it.', theme: 'pine', seed: 11, hill: 9, rim: 34, start: 62,
     pts: [[-160, -100, 25], [135, -100, 24], [135, -42, 20], [15, -42, 20], [15, 16, 22], [155, 26, 22], [155, 92, 24], [-20, 104, 34], [-62, 40, 24], [-160, 62, 28]],
-    rec: [['table', 'rhythm'], ['mini'], ['table', 'mini', 'table'], ['mini'], ['doubles'], ['mini'], ['table', 'rhythm'], ['mini'], ['rhythm'], ['doubles'], []] },
+    rec: [['huge', 'rhythm'], ['mini'], ['big'], ['mini'], ['doubles'], ['mini'], ['big', 'rhythm'], ['mini'], ['rhythm'], ['doubles'], []] },
   { id: 'mesa', name: 'Red Mesa', blurb: 'Wide open desert. Fast sweepers and huge air.', theme: 'mesa', seed: 23, hill: 12, rim: 20, start: 66,
     pts: [[-190, -110, 34], [150, -125, 38], [195, -20, 34], [90, 0, 26], [70, 95, 30], [-40, 118, 34], [-70, 8, 28], [-150, 20, 26], [-205, -40, 26]],
-    rec: [['big', 'doubles'], ['step', 'mini', 'table'], ['table', 'mini'], ['rhythm'], ['table', 'mini'], ['doubles'], ['whoops'], ['mini'], ['rhythm'], []] },
+    rec: [['huge', 'big'], ['step', 'mini', 'table'], ['table', 'mini'], ['rhythm'], ['big'], ['doubles'], ['whoops'], ['mini'], ['rhythm'], []] },
   { id: 'frost', name: 'Frostline', blurb: 'Frozen mountain morning. Step-ups, doubles and rhythm lines.', theme: 'frost', seed: 37, hill: 13, rim: 62, start: 60,
     pts: [[-150, -120, 26], [120, -120, 26], [165, -58, 26], [60, -40, 22], [50, 30, 22], [150, 50, 24], [130, 120, 26], [-90, 120, 26], [-100, 58, 20], [-10, 44, 20], [-20, -30, 22], [-150, -30, 24]],
-    rec: [['table', 'rhythm'], ['mini'], ['double', 'mini', 'table'], ['mini'], ['rhythm'], ['mini'], ['step', 'doubles'], ['mini'], ['double', 'mini'], ['mini'], ['rhythm'], ['mini'], []] },
-  { id: 'bowl', name: 'Thunder Bowl', blurb: 'Supercross under the lights. Double, triple or quad the rhythm.', theme: 'bowl', seed: 51, hill: 0, rim: 0, start: 56, steep: 1.12,
+    rec: [['huge', 'rhythm'], ['mini'], ['table'], ['mini'], ['rhythm'], ['mini'], ['huge', 'doubles'], ['mini'], ['double', 'mini'], ['mini'], ['big'], ['mini'], []] },
+  { id: 'bowl', name: 'Thunder Bowl', blurb: 'Supercross under the lights. Double, triple or quad the rhythm.', theme: 'bowl', seed: 51, hill: 0, rim: 0, start: 56, steep: 1.2,
     pts: [[-120, -72, 19], [120, -72, 19], [120, -30, 17], [-74, -30, 17], [-74, 12, 17], [120, 12, 17], [120, 56, 19], [-120, 56, 19]],
-    rec: [['table', 'hop'], ['doubles'], ['rhythm', 'hop'], ['triple', 'rhythm'], ['whoops'], []] },
+    rec: [['huge', 'mini'], ['doubles'], ['rhythm', 'mini'], ['triple', 'rhythm'], ['whoops'], []] },
   { id: 'timber', name: 'Timberline', blurb: 'Almost two miles of misty forest. The longest lap in the game.', theme: 'mist', seed: 71, hill: 11, rim: 44, start: 70, sc: 1.5,
     pts: [[-280, -200, 30], [120, -205, 30], [180, -130, 28], [285, -160, 30], [290, -20, 30], [130, -35, 26], [60, -110, 26], [-60, -100, 28], [-40, 0, 30], [90, 40, 30], [280, 60, 30], [270, 195, 34], [60, 205, 34], [20, 110, 26], [-90, 90, 26], [-110, 200, 32], [-285, 190, 34], [-270, 60, 28], [-150, 30, 26], [-150, -60, 26], [-285, -80, 28]],
-    rec: [['table', 'rhythm', 'big', 'mini'], ['mini'], ['hop'], ['mini'], ['table', 'mini'], ['doubles'], ['whoops', 'hop'], ['mini'], ['step', 'doubles', 'triple', 'rhythm'], ['double'], ['table', 'rhythm'], ['mini'], ['rhythm'], ['table'], ['doubles'], ['whoops', 'mini'], ['step', 'mini'], ['mini'], ['rhythm'], ['table'], []] },
+    rec: [['huge', 'rhythm', 'huge'], ['mini'], ['hop'], ['mini'], ['big', 'mini'], ['doubles'], ['whoops', 'hop'], ['mini'], ['big', 'doubles', 'huge'], ['double'], ['huge', 'mini'], ['mini'], ['rhythm'], ['table'], ['big'], ['whoops', 'mini'], ['step', 'mini'], ['mini'], ['big'], ['table'], []] },
   { id: 'coyote', name: 'Coyote Run', blurb: 'Long desert blast at sunset. Flat out, with the biggest jumps in the game.', theme: 'dusk', seed: 83, hill: 14, rim: 24, start: 80, sc: 1.55,
     pts: [[-290, -190, 45], [240, -210, 50], [305, -90, 45], [170, -40, 40], [190, 80, 45], [305, 130, 40], [250, 225, 40], [20, 200, 45], [-15, 70, 42], [60, -60, 40], [-90, -110, 40], [-130, 30, 42], [-85, 160, 38], [-200, 225, 42], [-305, 120, 45], [-225, 0, 40], [-300, -80, 40]],
-    rec: [['big', 'doubles', 'big', 'table', 'rhythm'], ['table'], ['mini'], ['doubles'], ['table'], ['mini'], ['big', 'doubles'], ['big'], ['rhythm'], ['table'], ['doubles'], ['big'], ['whoops'], ['step'], ['rhythm'], ['table'], ['mini'], []] },
+    rec: [['huge', 'doubles', 'huge', 'big'], ['table'], ['mini'], ['doubles'], ['table'], ['mini'], ['huge', 'big'], ['huge'], ['rhythm'], ['big'], ['doubles'], ['big'], ['whoops'], ['big'], ['rhythm'], ['big'], ['mini'], []] },
   { id: 'salt', name: 'Saltwater', blurb: 'Deep sand along the shore. Rollers, doubles and an ocean view.', theme: 'beach', seed: 97, hill: 6, rim: 14, start: 66, sc: 1.15, sea: 172,
     pts: [[-200, -115, 30], [150, -130, 32], [215, -50, 28], [110, 0, 26], [205, 70, 28], [130, 145, 32], [-30, 115, 28], [-20, 20, 24], [-110, -40, 24], [-110, 90, 28], [-215, 125, 30], [-220, -20, 28]],
-    rec: [['table', 'rollers', 'doubles', 'mini'], ['hop'], ['hop'], ['mini'], ['doubles'], ['whoops', 'table'], ['mini'], ['rollers'], ['double'], ['mini'], ['table', 'rollers', 'doubles'], []] },
+    rec: [['huge', 'rollers', 'big'], ['hop'], ['hop'], ['mini'], ['doubles'], ['whoops', 'big'], ['mini'], ['rollers'], ['double'], ['mini'], ['huge', 'doubles'], []] },
   { id: 'polar', name: 'Polar Night', blurb: 'Racing under the northern lights. Long, cold and full of rhythm.', theme: 'polar', seed: 109, hill: 12, rim: 70, start: 66, sc: 1.3,
     pts: [[-230, -165, 28], [180, -165, 30], [245, -80, 28], [130, -60, 24], [110, 20, 24], [235, 40, 28], [225, 155, 30], [70, 165, 28], [40, 80, 24], [-45, 60, 24], [-50, -65, 24], [-130, -70, 24], [-130, 40, 26], [-60, 155, 28], [-230, 165, 30], [-240, -10, 28]],
-    rec: [['table', 'rhythm', 'step', 'doubles'], ['mini'], ['table'], ['mini'], ['rhythm'], ['double'], ['table', 'mini'], ['doubles'], ['mini'], ['rhythm'], ['hop'], ['doubles'], ['table', 'mini'], ['rhythm'], ['triple', 'doubles', 'table', 'mini'], []] },
-  { id: 'volt', name: 'Voltage Dome', blurb: 'The big arena. Tight turns, whoops and rhythm all the way round.', theme: 'bowl', seed: 127, hill: 0, rim: 0, start: 64, steep: 1.12, sc: 1.32,
+    rec: [['huge', 'rhythm', 'huge'], ['mini'], ['table'], ['mini'], ['rhythm'], ['double'], ['big', 'mini'], ['doubles'], ['mini'], ['rhythm'], ['hop'], ['doubles'], ['big'], ['rhythm'], ['huge', 'doubles', 'big'], []] },
+  { id: 'volt', name: 'Voltage Dome', blurb: 'The big arena. Tight turns, whoops and rhythm all the way round.', theme: 'bowl', seed: 127, hill: 0, rim: 0, start: 64, steep: 1.2, sc: 1.32,
     pts: [[-150, -100, 19], [150, -100, 19], [150, -58, 18], [30, -58, 18], [30, -16, 18], [150, -16, 18], [150, 100, 20], [108, 100, 18], [108, 26, 18], [-10, 26, 18], [-10, -58, 18], [-52, -58, 18], [-52, 64, 18], [66, 64, 17], [66, 102, 17], [-150, 102, 20]],
-    rec: [['table', 'rhythm'], ['rhythm'], ['triple', 'hop'], ['whoops', 'mini'], ['hop'], ['rhythm'], ['mini'], ['doubles'], ['table', 'hop'], ['doubles', 'triple'], ['rhythm', 'table'], []] },
+    rec: [['huge', 'rhythm'], ['rhythm'], ['triple', 'hop'], ['whoops', 'mini'], ['hop'], ['rhythm'], ['mini'], ['doubles'], ['big', 'hop'], ['huge', 'mini'], ['rhythm', 'table'], []] },
   { id: 'pit', name: 'Gravel Pit', blurb: 'Short and rough. Quick laps, no time to breathe.', theme: 'quarry', seed: 139, hill: 7, rim: 40, start: 56, sc: .95,
     pts: [[-115, -75, 24], [95, -75, 24], [135, 0, 24], [55, 25, 20], [80, 95, 22], [-35, 100, 22], [-30, 20, 20], [-125, 15, 22]],
-    rec: [['table', 'mini'], ['mini'], ['hop'], [], ['double'], ['hop'], ['mini'], ['mini'], []] }
+    rec: [['huge'], ['mini'], ['hop'], [], ['double'], ['hop'], ['mini'], ['mini'], []] }
 ];
 
 /* ---------- track builder ---------- */
@@ -425,12 +425,12 @@ function shapeJumps(T, spec) {
         const F = .6 * D, H = .6 * mt * F, B = D - F, id = ++gid; face(lip - F, F, mt); for (let k = 0; k < n; k++) { const c = lip + k * D, last = k === n - 1, bl = last ? B * 1.9 : B; for (let q = 0; q <= bl; q += ds * .5) { const u = q / bl; put(c + q, H * (1 - u * u * (3 - 2 * u))); } if (!last) face(c + B, F, mt); T.jumps.push({ kind: 'rhythm', s: c - F, lip: c, top: c, hit: c + 1.6, e: c + bl, v: f.at.st.vx ? DM.hypot(f.at.st.vx, f.at.st.vz) : v, t: f.t, h: H, lane, group: id, k }); if (k) T.targets.push({ n: T.jumps.length - 2, s: c + 2.3, h: H * .66, lane, group: id, k }); }
         refresh(lip - F - 1, lip + n * D + 6); cur = lip + (n - 1) * D + B * 1.9 + 2.5; if (rec.length === 1 && rec[0] === kind) rec = []; continue;
       }
-      const ang = clamp(lerp(27, 16.5, (v - 10) / 14), 15.5, 28) * steep * (kind === 'big' ? 1.28 : kind === 'mini' ? .7 : kind === 'hop' ? .5 : kind === 'step' ? .95 : 1) * Math.PI / 180, mt = DM.tan(ang), Lf = v * .46 + 2.4, hl = .6 * mt * Lf, hL = hl * (kind === 'step' ? 1.42 : 1);
+      const ang = clamp(lerp(27, 16.5, (v - 10) / 14), 15.5, 28) * steep * (kind === 'huge' ? 1.78 : kind === 'big' ? 1.34 : kind === 'mini' ? .7 : kind === 'hop' ? .5 : kind === 'step' ? .95 : 1) * Math.PI / 180, mt = DM.tan(ang), Lf = v * (kind === 'huge' ? .5 : .46) + 2.4, hl = .6 * mt * Lf, hL = hl * (kind === 'step' ? 1.42 : 1);
       const lip = Math.ceil((s + Lf) / (ds * 2)) * ds * 2, s0 = lip - Lf, before = snap(); face(s0, Lf, mt); for (let q = 0; q < 4; q += ds * .5) put(lip + q, hl * .985); refresh(s0, lip + 5);
-      const f = fly(lip, hL * .7), hit = f.hit, vx = f.v, sl = (base[I(Math.round(dist / ds) + 8)] - base[I(Math.round(dist / ds) - 8)]) / (16 * ds), ml = clamp((-f.vy / vx + sl) * .95, .26, .74), ka = 2.4, kc = 10.5, kb = Math.max(hL / ml - (ka + kc) / 2, .5), mm = hL / (ka / 2 + kb + kc / 2), top = hit - (.3 * hL / mm + ka / 2) - 1.2, end = top + ka + kb + kc, brake = Math.max(0, (vx * vx - vEnd * vEnd) / (2 * 8.2));
+      const f = fly(lip, hL * .7), hit = f.hit, vx = f.v, sl = (base[I(Math.round(dist / ds) + 8)] - base[I(Math.round(dist / ds) - 8)]) / (16 * ds), ml = clamp((-f.vy / vx + sl) * .95, .26, .74), tall = kind === 'huge' ? 1 : kind === 'big' ? .55 : 0, ka = 2.4 + tall * 1.8, kc = 10.5 + tall * 5, kb = Math.max(hL / ml - (ka + kc) / 2, .5), mm = hL / (ka / 2 + kb + kc / 2), top = hit - (.3 * hL / mm + ka / 2) - 1.2 - tall * 3.4, end = top + ka + kb + kc, brake = Math.max(0, (vx * vx - vEnd * vEnd) / (2 * 8.2));
       back(before); wipe(s0 - 1, lip + 6);
-      if (!hit || top < lip + 1.5 || end + brake * .8 > sb + 5) { if (sb - s > 24) { rec = [kind === 'hop' ? 'rollers' : kind === 'mini' ? 'hop' : 'mini']; cur = dist; continue; } break; } // no room: finish on something smaller
-      face(s0, Lf, mt); const gap = top - lip, dip = kind === 'table' || kind === 'big' ? .05 : kind === 'step' ? .3 : kind === 'mini' || kind === 'hop' ? .1 : .5;
+      if (!hit || top < lip + 1.5 || end + brake * .8 > sb + 5) { if (sb - s > 24) { rec = [{ huge: 'big', big: 'table', mini: 'hop', hop: 'rollers' }[kind] || 'mini']; cur = dist; continue; } break; } // no room: finish on something smaller
+      face(s0, Lf, mt); const gap = top - lip, dip = kind === 'table' || kind === 'big' || kind === 'huge' ? .05 : kind === 'step' ? .3 : kind === 'mini' || kind === 'hop' ? .1 : .5;
       for (let q = 0; q <= gap; q += ds * .5) { const u = q / gap, ramp = Math.min(1, Math.min(q, gap - q) / Math.min(3.4, gap * .32)), r = ramp * ramp * (3 - 2 * ramp); let h = lerp(hl, hL, ss(0, 1, u)) * (1 - dip * r); if (kind === 'triple') h += hl * .42 * DM.exp(-sq((u - .5) * gap / 2.2)); put(lip + q, h); }
       for (let q = 0; q <= end - top; q += ds * .5) { let d; if (q < ka) d = mm * q * q / (2 * ka); else if (q < ka + kb) d = mm * (ka / 2 + q - ka); else { const w = q - ka - kb; d = mm * (ka / 2 + kb + w - w * w / (2 * kc)); } put(top + q, Math.max(0, hL - d)); }
       refresh(s0 - 1, end + 1); T.jumps.push({ kind, s: s0, lip, top, hit, e: end, v: DM.hypot(f.at.st.vx, f.at.st.vz), ang, t: f.t, h: hl, lane }); T.targets.push({ n: T.jumps.length - 1, s: hit - 1.2, h: hL * .7, low: top + .7, lh: hL, gap: dip > .2, lane }); cur = end + clamp(vx * .16, 2, 4);
@@ -628,7 +628,7 @@ class Bike {
     if (scr) { const lo = vy * (hard ? .42 : .6), pref = vy * (hard ? .5 : .7), own = T.targets.find(g => g.n === n); vf = vs - v0; to = pref;
       if (this.assist) { if (own && own.gap) { const q = need(own, 1); if (q > vy * .98) { to = vy; vf = 0; } else if (q > lo) to = q; else to = lo; } // a gap still has to be cleared: go in flat and fast
         else { let bd = vy * (j.group ? .5 : .16); for (const g of T.targets) { const q = need(g, g.low); if (q <= vy * .97 && q > vy * .1 && Math.abs(q - pref) < bd) { bd = Math.abs(q - pref); to = q; } } } } }
-    else { const [lo, hi, pref, miss] = mode === 'seat' ? [vy + .4, vy + 5.0, vy + 2.7, vy + 1] : mode === 'pop' ? [vy, vy + 2.4, vy + 1.2, vy + .5] : [vy - 1.4, vy + 1.3, vy, vy]; to = this.assist ? miss : pref; let bd = 9; if (this.assist) for (const g of T.targets) { const q = need(g); if (q >= lo && q <= hi && Math.abs(q - pref) < bd) { bd = Math.abs(q - pref); to = q; } } if (mode === 'seat') vf = .4; }
+    else { const tall = this.assist ? { huge: 2.2, big: 1.3 }[j.kind] || 0 : 0; let [lo, hi, pref, miss] = mode === 'seat' ? [vy + .4, vy + 5.0, vy + 2.7, vy + 1] : mode === 'pop' ? [vy, vy + 2.4, vy + 1.2, vy + .5] : [vy - 1.4, vy + 1.3, vy, vy]; if (tall) { lo = vy - 1.4 - tall; hi += .6; } to = this.assist ? miss : pref; let bd = 9; if (this.assist) for (const g of T.targets) { const q = need(g); if (q >= lo && q <= hi && Math.abs(q - pref) < bd) { bd = Math.abs(q - pref); to = q; } } if (mode === 'seat') vf = .4; }
     const T1 = .1; this.dvT = T1; this.dvy = (to - vy) / T1 * (this.assist ? 1.05 : 1); this.dvx = vf / T1; this.low = scr ? (vy * vy - to * to) / (2 * GRAV) : 0; if (mode && !this.isAI) this.ev.push({ k: 'tech', n: mode, hard }); this.scr = this.seat = this.charge = 0;
   }
   /* the same moves on open ground. nobody knows which landing you are after, so a few nearby arcs are flown ahead
@@ -688,18 +688,22 @@ const LANES = [
   { id: 'cross', w: 7, pts: [[-262, 24], [-190, 30], [-120, 22], [-60, 30], [0, 20], [60, 16], [128, 24]] },
   // the practice track: banked corners, tables and a rhythm lane
   { id: 'home', name: 'Practice track', w: 11, loop: 1, berm: 2.7, r: 24, pts: [[84, -246], [262, -246], [262, -186], [150, -186], [150, -146], [262, -146], [262, -82], [84, -82]], at: [170, -246],
-    jumps: [['at', 8], ['table', 15], ['at', 162], ['rhythm', 14.5, 4], ['at', 293], ['table', 14.5], ['at', 462], ['table', 17], ['at', 519], ['double', 16.5], ['at', 646], ['table', 18], ['at', 776], ['whoops', 7]] },
+    jumps: [['at', 8], ['table', 15], ['at', 162], ['rhythm', 14.5, 4], ['at', 293], ['table', 14.5], ['at', 462], ['table', 17], ['at', 519], ['double', 16.5], ['at', 640], ['big', 18.5], ['at', 776], ['whoops', 7]] },
   // jump lines heading north, small to huge
   { id: 'lineS', name: 'Small line', w: 8, pts: [[26, -28], [26, 236]], jumps: [['run', 34], ['mini', 12.5], ['run', 11], ['mini', 13], ['run', 11], ['table', 13.5], ['run', 11], ['mini', 14], ['run', 11], ['table', 14], ['run', 11], ['table', 14.5]] },
   { id: 'lineM', name: 'Medium line', w: 9, pts: [[56, -36], [56, 236]], jumps: [['run', 46], ['table', 17], ['run', 14], ['double', 17], ['run', 14], ['step', 17], ['run', 14], ['double', 18]] },
   { id: 'lineL', name: 'Big line', w: 10, pts: [[92, -34], [92, 240]], jumps: [['run', 62], ['big', 21], ['run', 17], ['bigdouble', 22], ['run', 17], ['big', 22.5]] },
+  // the giant line, running the whole width of the compound behind the garage, with a road back
+  { id: 'xlA', w: 7, pts: [[-256, -206], [-274, -236], [-280, -264], [-262, -278], [-236, -278]] },
+  { id: 'xlB', w: 7, pts: [[262, -278], [280, -262], [285, -220], [285, -100], [262, -58], [190, -52], [122, -34]] },
+  { id: 'lineX', name: 'Giant line', w: 12, pts: [[-268, -278], [272, -278]], jumps: [['run', 78], ['huge', 22.5], ['run', 26], ['huge', 24], ['run', 26], ['huge', 25], ['run', 22], ['huge', 26.4]] },
   { id: 'whoops', name: 'Whoops', w: 8, pts: [[-28, -40], [-28, 78]], jumps: [['run', 30], ['whoops', 13]] },
   { id: 'rhythm', name: 'Rhythm lane', w: 9, pts: [[-28, 90], [-28, 232]], jumps: [['run', 32], ['rhythm', 14.5, 9]] },
   // freestyle: steel ramps into dirt landings, ridden west
   { id: 'fmxA', name: 'FMX 45 ft', w: 11, pts: [[-46, -108], [-236, -108]], jumps: [['run', 54], ['fmx', 12.6]] },
   { id: 'fmxB', name: 'FMX 65 ft', w: 11, pts: [[-46, -138], [-240, -138]], jumps: [['run', 58], ['fmx', 14.8]] },
   { id: 'fmxC', name: 'FMX 90 ft', w: 11, pts: [[-46, -168], [-244, -168]], jumps: [['run', 64], ['fmx', 17.2]] },
-  { id: 'fmxD', name: 'Truck jump', w: 11, pts: [[-46, -198], [-244, -198]], jumps: [['run', 62], ['fmx', 16, 'truck']] },
+  { id: 'fmxD', name: 'Truck jump 100 ft', w: 11, pts: [[-46, -198], [-244, -198]], jumps: [['run', 82], ['fmx', 19, 'truck']] },
   // up the mountain and back down
   { id: 'climb', name: 'Hillclimb', w: 9, pts: [[-66, 172], [-190, 172]] },
   { id: 'spiral', w: 7, berm: .9, pts: [[-150, 268], [-200, 254], [-256, 226], [-274, 170], [-254, 128], [-226, 138], [-234, 178], [-226, 206], [-196, 212], [-172, 200], [-176, 184], [-190, 174]] },
@@ -796,15 +800,15 @@ function lane(T, L, at, mark) {
     if (kind === 'run') { s += v; continue; } if (kind === 'at') { s = v; continue; }
     if (kind === 'whoops') { const lam = 5.2, len = v * lam; for (let q = 0; q < len; q += .25) put(s + q, .18 * (1 - Math.cos(q / lam * TAU))); const i = I(Math.round(s / ds)); out.bumps.push({ x: X[i], z: Z[i], tx: TX[i], tz: TZ[i], len, w: L.w + 1 }); T.jumps.push({ lane: L.id, kind, s, e: s + len }); s += len + 6; continue; }
     if (kind === 'rhythm') { const D = clamp(v * .6, 7.5, 10), mt = Math.tan(.5 * Math.asin(clamp(GRAV * (2 * D + 1) / (v * v), .1, .82))) * 1.02, F = .6 * D, h = .6 * mt * F, b = D - F; for (let k = 0; k < arg; k++) { const c = s + F + k * D, bl = k === arg - 1 ? b * 2 : b; for (let q = 0; q <= F; q += .25) put(c - F + q, q < F * .8 ? mt * q * q / (1.6 * F) : mt * (F * .4 + q - F * .8)); for (let q = 0; q <= bl; q += .25) { const u = q / bl; put(c + q, h * (1 - u * u * (3 - 2 * u))); } cap(c, v + .5); } T.jumps.push({ lane: L.id, kind, s, lip: s + F, e: s + arg * D + b, v }); s += arg * D + b + 6; continue; }
-    const big = kind === 'big' || kind === 'bigdouble', fm = kind === 'fmx', mg = kind === 'mega', ang = (fm ? 37 : mg ? 17 : clamp(lerp(27, 17, (v - 10) / 14), 16, 28) * (big ? 1.32 : kind === 'mini' ? .72 : 1)) * Math.PI / 180, mt = Math.tan(ang), Lf = fm ? 8 : mg ? 10 : v * .46 + 2.4, hl = .6 * mt * Lf, hL = fm ? hl * .92 : kind === 'step' ? hl * 1.45 : hl;
+    const huge = kind === 'huge', big = kind === 'big' || kind === 'bigdouble', fm = kind === 'fmx', mg = kind === 'mega', ang = (fm ? 37 : mg ? 27 : clamp(lerp(27, 17, (v - 10) / 14), 16, 28) * (huge ? 1.7 : big ? 1.36 : kind === 'mini' ? .72 : 1)) * Math.PI / 180, mt = Math.tan(ang), Lf = fm ? v > 18 ? 10 : 8 : mg ? 10 : v * (huge ? .5 : .46) + 2.4, hl = .6 * mt * Lf, hL = fm ? hl * .92 : kind === 'step' ? hl * 1.45 : hl;
     const lip = Math.round((s + Lf) / ds) * ds, s0 = lip - Lf, prof = q => q < Lf * .8 ? mt * q * q / (1.6 * Lf) : mt * (Lf * .4 + q - Lf * .8), i0 = Math.round(lip / ds), sb = (base[I(i0)] - base[I(i0 - 6)]) / (6 * ds), va = Math.atan(mt) + Math.atan(sb), vx = v * Math.cos(va), vy = v * Math.sin(va) * .97; cap(lip, v);
-    let hit = lip + 1; for (let t = 0; t < 6; t += .01) { const q = lip + vx * t, y = base[I(i0)] + hl + vy * t - GRAV * t * t / 2; if (vy - GRAV * t < 0 && y < base[I(Math.round(q / ds))] + (mg ? 0 : hL * .7)) { hit = q; out.vh = (GRAV * t - vy) / vx; break; } }
-    if (mg) { for (let q = 0; q <= Lf; q += .25) put(s0 + q, prof(q)); for (let q = 0; q < 3; q += .25) put(lip + q, hl * (1 - q / 3) ** 1.5); T.jumps.push({ lane: L.id, kind, s: s0, lip, top: hit - 10, hit, e: hit + 16, v }); s = hit + 20; continue; }
-    const ml = clamp(out.vh * .95, .26, .72), ka = 2.4, kc = 10.5, kbb = Math.max(hL / ml - (ka + kc) / 2, .5), mm = hL / (ka / 2 + kbb + kc / 2), top = Math.max(lip + 2, hit - (.3 * hL / mm + ka / 2) - 1.3), end = top + ka + kbb + kc, gap = top - lip;
+    let hit = lip + 1; for (let t = 0; t < 6; t += .01) { const q = lip + vx * t, y = base[I(i0)] + hl + vy * t - GRAV * t * t / 2; if (vy - GRAV * t < 0 && y < base[I(Math.round(q / ds))] + (mg ? 3.4 : hL * .7)) { hit = q; out.vh = (GRAV * t - vy) / vx; break; } }
+    if (mg) { for (let q = 0; q <= Lf; q += .25) put(s0 + q, prof(q)); for (let q = 0; q < 3; q += .25) put(lip + q, hl * (1 - q / 3) ** 1.5); { const tp = hit - 8, hh = 5; for (let q = 0; q <= 13; q += .25) { const u = q / 13; put(tp - q, hh * (1 - u * u * (3 - 2 * u))); } for (let q = 0; q <= 26; q += .25) { const u = q / 26; put(tp + q, hh * (u < .12 ? 1 - u * u / .24 : u < .55 ? .94 - (u - .12) * 1.32 : .3724 * ((1 - u) / .45) ** 1.6)); } } T.jumps.push({ lane: L.id, kind, s: s0, lip, top: hit - 10, hit, e: hit + 16, v }); s = hit + 20; continue; }
+    const tall = huge ? 1 : big || fm && v > 18 ? .55 : 0, ml = clamp(out.vh * .95, .26, .72), ka = 2.4 + tall * 1.8, kc = 10.5 + tall * 5, kbb = Math.max(hL / ml - (ka + kc) / 2, .5), mm = hL / (ka / 2 + kbb + kc / 2), top = Math.max(lip + 2, hit - (.3 * hL / mm + ka / 2) - 1.3 - tall * 3), end = top + ka + kbb + kc, gap = top - lip;
     if (fm) { // a curved steel ramp, then a mound of dirt to land on
       const i = I(Math.round(s0 / ds)); T.solids.push({ kind: 'ramp', x: Math.round(X[i] / S) * S, z: Math.round(Z[i] / S) * S, yaw: yaw(i), len: Lf, w: 4, h: hl, top: prof }); for (let q = 0; q <= 7; q += .25) { const u = q / 7; put(top - q, hL * (1 - u * u * (3 - 2 * u))); }
       if (arg === 'truck') { const c = I(Math.round((lip + 7) / ds)); T.solids.push({ kind: 'truck', x: Math.round(X[c] / S) * S, z: Math.round(Z[c] / S) * S, yaw: yaw(c), len: 2.5, w: 11, h: 3.1, top: () => 3.1 }); }
-    } else { for (let q = 0; q <= Lf; q += .25) put(s0 + q, prof(q)); const dip = kind === 'double' || kind === 'bigdouble' ? .8 : kind === 'step' ? .4 : .06; for (let q = 0; q <= gap; q += .25) { const u = q / gap, r0 = Math.min(1, Math.min(q, gap - q) / Math.min(4.4, gap * .4)); put(lip + q, lerp(hl, hL, ss(0, 1, u)) * (1 - dip * r0 * r0 * (3 - 2 * r0))); } }
+    } else { for (let q = 0; q <= Lf; q += .25) put(s0 + q, prof(q)); const dip = kind === 'double' || kind === 'bigdouble' ? .8 : kind === 'step' ? .4 : .06; out.tall = out.tall || huge; for (let q = 0; q <= gap; q += .25) { const u = q / gap, r0 = Math.min(1, Math.min(q, gap - q) / Math.min(4.4, gap * .4)); put(lip + q, lerp(hl, hL, ss(0, 1, u)) * (1 - dip * r0 * r0 * (3 - 2 * r0))); } }
     for (let q = 0; q <= end - top; q += .25) { let d; if (q < ka) d = mm * q * q / (2 * ka); else if (q < ka + kbb) d = mm * (ka / 2 + q - ka); else { const w = q - ka - kbb; d = mm * (ka / 2 + kbb + w - w * w / (2 * kc)); } put(top + q, Math.max(0, hL - d)); }
     T.jumps.push({ lane: L.id, kind, s: s0, lip, top, hit, e: end, v, gap, h: hl }); s = end;
   }
@@ -1852,8 +1856,8 @@ class Compound extends World {
     }
     // ----- signs at the start of every line
     const sign = (t, sub, x, z, r, bg = '#ffd400', fg = '#111216') => { const y = T.dirtH(x, z), k = new Kit(); for (const s of [1, -1]) k.add(box(.12, 2.7, .12), '#6d5138', .85, 0, T_(s * 1.35, 1.35, -.09)); k.add(box(3.3, 1.02, .06), '#2a2c33', .7, 0, T_(0, 2.15, -.035)); put(k, x, y, z, r); const f = face(3.2, .94, word(t, 640, 188, bg, fg, sub), 0, 0, 0, 0, .12); f.position.set(x, y + 2.15, z); f.rotation.y = r; T.addCol({ x, z, hx: 1.5, hz: .12, yaw: r, top: y + 2.6, why: 'Hit a sign' }); };
-    const SUB = { home: 'Berms, tables, whoops', lineS: 'Start here', lineM: 'Doubles and a step-up', lineL: '90 to 130 ft gaps', whoops: 'Stay on the back wheel', rhythm: 'Double it or triple it', fmxA: 'Roll in at 28 mph', fmxB: 'Roll in at 33 mph', fmxC: 'Roll in at 38 mph', fmxD: 'Over the race truck', climb: 'Full gas to the top', mega: 'Straight off the mountain', woods: 'Mind the trees' };
-    for (const l of T.lanes) if (l.name) { const i = l.id === 'home' ? l.N - 60 : 8, d = l.id === 'climb' || l.id === 'mega' ? -(l.w / 2 + 3) : l.w / 2 + 3, r = Math.atan2(-l.TX[i], -l.TZ[i]); sign(l.name, SUB[l.id], l.X[i] + l.TZ[i] * d, l.Z[i] - l.TX[i] * d, r, l.id.startsWith('fmx') ? '#e01a22' : l.id === 'mega' ? '#111216' : '#ffd400', l.id.startsWith('fmx') ? '#ffffff' : l.id === 'mega' ? '#ffd400' : '#111216'); }
+    const SUB = { home: 'Berms, tables, whoops', lineS: 'Start here', lineM: 'Doubles and a step-up', lineL: 'Triples and up', lineX: 'Flat out, and hold on', whoops: 'Stay on the back wheel', rhythm: 'Double it or triple it', fmxA: 'Roll in at 28 mph', fmxB: 'Roll in at 33 mph', fmxC: 'Roll in at 38 mph', fmxD: 'Over the race truck at 42 mph', climb: 'Full gas to the top', mega: 'Straight off the mountain', woods: 'Mind the trees' };
+    for (const l of T.lanes) if (l.name) { const i = l.id === 'home' ? l.N - 60 : 8, d = l.id === 'climb' || l.id === 'mega' ? -(l.w / 2 + 3) : l.w / 2 + 3, r = Math.atan2(-l.TX[i], -l.TZ[i]); sign(l.name, SUB[l.id], l.X[i] + l.TZ[i] * d, l.Z[i] - l.TX[i] * d, r, l.id.startsWith('fmx') ? '#e01a22' : l.id === 'mega' || l.id === 'lineX' ? '#111216' : '#ffd400', l.id.startsWith('fmx') ? '#ffffff' : l.id === 'mega' || l.id === 'lineX' ? '#ffd400' : '#111216'); }
     sign('Sand dunes', 'Keep it pinned', 136, 122, -Math.PI / 2 - .3); sign('The Bowl', 'Carve it or launch out', 162, 2, -Math.PI / 2); sign('Garage', 'Bikes, paint and gear', -13, -186, 0);
     // ----- markers along the ridden lines, flags by the garage and the practice track
     const mk = [], fl = []; for (const l of T.lanes) if (l.name && l.id !== 'woods' && !l.sand) for (let i = 10; i < l.N; i += 26) for (const s of [1, -1]) { const d = s * (l.w / 2 + 2.2 + (l.id === 'home' ? 2.6 : 0)), x = l.X[i] + l.TZ[i] * d, z = l.Z[i] - l.TX[i] * d; mk.push({ x, z, y: T.dirtH(x, z), s: 1, r: Math.atan2(l.TX[i], l.TZ[i]), c: s > 0 ? '#ff3b2f' : '#ffffff' }); }
@@ -1941,7 +1945,8 @@ class Sound {
    GitHub Pages, it connects browsers directly to each other through the free PeerJS service.
    Every rider only ever publishes their own full state, so a lost message never matters.
    ============================================================ */
-const NET_MAX = 8, NET_ID = 'loammx-race-';
+const NET_MAX = 8, NET_ID = 'loammx-race-', LAYOUT = 2, LOBBIES = 6; // LAYOUT goes up when the tracks change, so old and new versions never share a lobby or a leaderboard
+const lobbyCode = k => 'open' + LAYOUT + '-' + k, pause = ms => new Promise(r => setTimeout(r, ms));
 const inClaude = () => typeof (window.claude && window.claude.use) === 'function';
 let _roomP = null; const claudeRoom = () => _roomP || (_roomP = inClaude() ? window.claude.use('room').catch(() => null) : Promise.resolve(null));
 const later = (p, ms, msg) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(msg)), ms))]);
@@ -1959,10 +1964,11 @@ class RoomNet {
   leave() { try { this.r.leave().catch(() => { }); } catch (e) { } }
 }
 
+async function peerLib() { if (!window.Peer) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'; s.onload = ok; s.onerror = () => no(new Error('nolib')); document.head.append(s); }); }
 /* browser to browser. the host's browser passes everyone's state along */
 class PeerNet {
-  static async open(code, host) {
-    if (!window.Peer) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'; s.onload = ok; s.onerror = () => no(new Error('nolib')); document.head.append(s); });
+  static async open(code, host, wait = 15000) {
+    await peerLib();
     const n = new PeerNet(); n.code = code; n.host = host; n.me = {}; n.all = new Map(); n.con = new Map(); const o = window.LOAM_PEER || {};
     await later(new Promise((ok, no) => {
       const P = n.P = host ? new window.Peer(NET_ID + code, o) : new window.Peer(o); let up = 0;
@@ -1970,12 +1976,14 @@ class PeerNet {
       P.on('open', id => {
         n.pid = id; if (host) { up = 1; P.on('connection', c => n.join(c)); return ok(); }
         const c = P.connect(NET_ID + code, { reliable: false, serialization: 'json' }); c.on('open', () => { up = 1; n.con.set(c.peer, c); ok(); });
-        c.on('data', d => { if (d && d.a && typeof d.a === 'object') { const t = Date.now(), seen = new Set(); for (const [id, p] of Object.entries(d.a).slice(0, 24)) if (p && typeof p === 'object') { n.all.set(id, { p, at: t }); seen.add(id); } for (const id of n.all.keys()) if (!seen.has(id)) n.all.delete(id); n.heard = t; } }); c.on('close', () => { n.dead = 'hostleft'; });
+        c.on('data', d => { if (d && d.full) { n.dead = 'full'; return; } if (d && d.a && typeof d.a === 'object') { const t = Date.now(), seen = new Set(); for (const [id, p] of Object.entries(d.a).slice(0, 24)) if (p && typeof p === 'object') { n.all.set(id, { p, at: t }); seen.add(id); } for (const id of n.all.keys()) if (!seen.has(id)) n.all.delete(id); n.heard = t; } }); c.on('close', () => { n.dead = n.dead || 'hostleft'; });
       });
-    }), 15000, 'slow').catch(e => { n.leave(); throw e; });
+    }), wait, 'slow').catch(e => { n.leave(); throw e; });
     n.heard = Date.now(); n.iv = setInterval(() => n.pump(), 60); return n;
   }
-  join(c) { c.on('open', () => { if (this.con.size > 20) { c.close(); return; } this.con.set(c.peer, c); }); c.on('data', d => { if (d && d.m && typeof d.m === 'object') this.all.set(c.peer, { p: d.m, at: Date.now() }); }); const out = () => { this.con.delete(c.peer); this.all.delete(c.peer); }; c.on('close', out); c.on('error', out); }
+  join(c) {
+    if (c.metadata && c.metadata.scan) { c.on('open', () => { try { c.send({ i: { n: this.con.size + 1, t: this.me.c && this.me.c.t, r: this.me.c && this.me.c.ph !== 'lobby' ? 1 : 0 } }); } catch (e) { } setTimeout(() => c.close(), 1500); }); return; } // only looking at the lobby list
+    c.on('open', () => { if (this.con.size >= NET_MAX - 1) { try { c.send({ full: 1 }); } catch (e) { } setTimeout(() => c.close(), 900); return; } this.con.set(c.peer, c); }); c.on('data', d => { if (d && d.m && typeof d.m === 'object' && this.con.has(c.peer)) this.all.set(c.peer, { p: d.m, at: Date.now() }); }); const out = () => { this.con.delete(c.peer); this.all.delete(c.peer); }; c.on('close', out); c.on('error', out); }
   pump() {
     const t = Date.now(); if (!this.fast && t - (this.last || 0) < 300 && !this.dirty) return; this.last = t; this.dirty = 0;
     let m; if (this.host) { for (const [id, q] of this.all) if (t - q.at > 9000) { this.all.delete(id); const c = this.con.get(id); c && c.close(); this.con.delete(id); } const a = { [this.pid]: this.me }; for (const [id, q] of this.all) a[id] = q.p; m = { a }; } else { m = { m: this.me }; if (t - this.heard > 9000) this.dead = 'hostleft'; }
@@ -1987,12 +1995,27 @@ class PeerNet {
   leave() { this.gone = 1; clearInterval(this.iv); try { this.P && this.P.destroy(); } catch (e) { } }
 }
 
+/* ---------- open lobbies: always there, no code. whoever is first in runs it ---------- */
+async function lobbyNet(k) {
+  const code = lobbyCode(k); if (inClaude()) { const n = await RoomNet.open(code); await pause(900); if (n.peers().filter(p => !p.me && p.p && p.p.n).length >= NET_MAX) { n.leave(); throw new Error('full'); } return n; }
+  for (let i = 0; i < 5; i++) { try { return await PeerNet.open(code, false, 9000); } catch (e) { if (e.message !== 'peer-unavailable') throw e; } try { return await PeerNet.open(code, true); } catch (e) { if (e.message !== 'unavailable-id') throw e; } await pause(400 + Math.random() * 900); } throw new Error('slow');
+}
+/* who is in each lobby right now. in Claude everyone on the page says which one they are in; elsewhere each lobby is asked */
+const scan = { on: 0, info: {}, async start(cb) {
+  if (this.on) return; const run = this.on = {}; this.info = {}; const live = () => this.on === run;
+  if (inClaude()) { const R = await claudeRoom().catch(() => null); if (!R || !live()) return; try { R.onPeers(() => { }, () => { }); } catch (e) { } const go = () => { if (!live()) return; const o = {}; for (let k = 1; k <= LOBBIES; k++) o[k] = { n: 0 }; for (const p of R.peers()) { const q = p.presence || {}; if (o[q.lb]) { o[q.lb].n++; if (q.lt) o[q.lb].t = q.lt; if (q.lr) o[q.lb].r = 1; } } this.info = o; cb(); setTimeout(go, 800); }; go(); return; }
+  try { await peerLib(); if (!live()) return; const P = run.P = new window.Peer(window.LOAM_PEER || {}), set = (k, v) => { if (live()) { this.info[k] = v; cb(); } }, ask = k => { const c = P.connect(NET_ID + lobbyCode(k), { metadata: { scan: 1 }, reliable: true, serialization: 'json' }); if (!c) return; c.on('data', d => { if (d && d.i && typeof d.i === 'object') set(k, { n: clamp(Number(d.i.n) | 0, 1, NET_MAX), t: String(d.i.t || ''), r: d.i.r ? 1 : 0 }); }); setTimeout(() => c.close(), 7000); };
+    P.on('error', e => { const m = /open\d+-(\d+)/.exec(e && e.message || ''); if (e.type === 'peer-unavailable' && m) set(+m[1], { n: 0 }); else if (e.type !== 'peer-unavailable' && live() && !Object.keys(this.info).length) { this.info.err = 1; cb(); } }); const go = () => { if (!live() || P.destroyed) return; for (let k = 1; k <= LOBBIES; k++) ask(k); run.t = setTimeout(go, 8000); }; P.on('open', go); } catch (e) { if (live()) { this.info.err = 1; cb(); } }
+}, stop() { const r = this.on; this.on = 0; if (r) { clearTimeout(r.t); try { r.P && r.P.destroy(); } catch (e) { } } } };
+/* in Claude: tell the page which lobby you are in */
+let _lbS = ''; function lobbySay(o) { if (!inClaude()) return; const s = JSON.stringify(o); if (s === _lbS) return; _lbS = s; claudeRoom().then(R => R && R.presence(o).catch(() => { })); }
+
 /* ============================================================
    GAME: menus, race rules, camera, HUD, controls
    ============================================================ */
 const $ = id => document.getElementById(id), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.textContent = h; return e; };
 const store = (() => { let d = {}; try { d = JSON.parse(localStorage.getItem('loam-mx') || '{}') || {}; } catch (e) { } return { d, save() { try { localStorage.setItem('loam-mx', JSON.stringify(d)); } catch (e) { } } }; })();
-const SD = store.d; SD.best = SD.best || {}; SD.wins = SD.wins || {}; const touch = matchMedia('(pointer:coarse)').matches;
+const SD = store.d; SD.best = SD.best || {}; SD.wins = SD.wins || {}; if (SD.tv !== 2) { if (Object.keys(SD.best).length) SD.bestOld = SD.best; SD.best = {}; SD.sent = {}; SD.tv = 2; } /* the tracks got new jumps, so laps from the old layouts are set aside */ const touch = matchMedia('(pointer:coarse)').matches;
 const opt = Object.assign({ track: 'pine', bike: 'k250', laps: 3, rivals: 7, skill: 0, manual: false, quality: touch ? 0 : (navigator.hardwareConcurrency || 8) <= 4 ? 1 : 2, sound: true, assist: true, mode: 'race' }, SD.opt || {});
 const saveOpt = () => { SD.opt = { ...opt }; store.save(); };
 const QUAL = [{ shadow: 1024, grass: 5000, veg: .55, crowd: .4, dust: 260, clods: 70, pr: 1, bloom: false, msaa: 0 }, { shadow: 2048, grass: 15000, veg: .8, crowd: .8, dust: 520, clods: 150, pr: 1.25, bloom: true, msaa: 2 }, { shadow: 2048, grass: 38000, veg: 1, crowd: 1, dust: 800, clods: 240, pr: 1.6, bloom: true, msaa: 4 }];
@@ -2191,7 +2214,7 @@ for (const b of document.querySelectorAll('[data-t]')) { const k = b.dataset.t, 
 document.body.classList.toggle('touch', touch);
 (async () => {
   try { await Promise.race([Promise.all([document.fonts.load('italic 900 40px "Barlow Condensed"'), document.fonts.load('italic 800 40px "Barlow Condensed"')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) { }
-  try { initGL(); initPost(); snd.on = opt.sound; await toMenu(); { const j = /^#join-([a-z0-9]{3,12})$/i.exec(location.hash); if (j) openOnline(j[1].toUpperCase()); } requestAnimationFrame(t => { last = t; frame(t); }); window.LOAM = { startCompound, openGarage, leaveGarage, garBike, SD, tick, render: () => composer.render(), G, opt, startRace, toMenu, setScale(k) { scaleK = k; G.fixed = 1; resize(); }, camera, snd, get world() { return world; }, get track() { return track; }, get renderer() { return renderer; }, simulate, rules, keys, get net() { return net; }, netTick, startNetRace, placeModel, fx: () => fx }; } catch (e) { console.error(e); $('load').hidden = false; $('loadt').textContent = 'This browser could not start 3D graphics. Try Chrome, Edge or Safari with hardware acceleration on.'; $('load').classList.add('err'); }
+  try { initGL(); initPost(); snd.on = opt.sound; await toMenu(); { const j = /^#join-([a-z0-9]{3,12})$/i.exec(location.hash); if (j) openOnline(j[1].toUpperCase()); const l = /^#lobby-(\d)$/.exec(location.hash); if (l) { openOnline(); if (SD.name) lobbyJoin(+l[1]); } } requestAnimationFrame(t => { last = t; frame(t); }); window.LOAM = { startCompound, openGarage, leaveGarage, garBike, SD, tick, render: () => composer.render(), G, opt, startRace, toMenu, setScale(k) { scaleK = k; G.fixed = 1; resize(); }, camera, snd, get world() { return world; }, get track() { return track; }, get renderer() { return renderer; }, simulate, rules, keys, get net() { return net; }, netTick, startNetRace, placeModel, fx: () => fx }; } catch (e) { console.error(e); $('load').hidden = false; $('loadt').textContent = 'This browser could not start 3D graphics. Try Chrome, Edge or Safari with hardware acceleration on.'; $('load').classList.add('err'); }
 })();
 
 /* ============================================================
@@ -2204,12 +2227,12 @@ const num = (v, a, b, d = 0) => typeof v === 'number' && isFinite(v) ? clamp(v, 
 const cleanName = s => String(s == null ? '' : s).replace(/[^\p{L}\p{N} _.\-']/gu, '').trim().slice(0, 14);
 const onl = () => $('online'), netShow = v => { $('nstart').hidden = v !== 'start'; $('nlobby').hidden = v !== 'lobby'; $('nerr').textContent = netMsg; $('nerr').hidden = !netMsg; };
 const hostOf = ps => ps.find(q => q.p && q.p.h === 1 && q.p.c && typeof q.p.c === 'object');
-function openOnline(code) { snd.start(); netMsg = ''; onl().hidden = false; $('nname').value = SD.name || ''; if (code) $('ncode').value = code; netShow(net ? 'lobby' : 'start'); if (net) paintLobby(); else (code && SD.name ? $('njoin') : code || !SD.name ? $('nname') : $('nmake')).focus(); claudeRoom(); }
-function closeOnline() { onl().hidden = true; document.activeElement && document.activeElement.blur(); }
+function openOnline(code) { snd.start(); netMsg = ''; onl().hidden = false; $('nname').value = SD.name || ''; if (code) $('ncode').value = code; netShow(net ? 'lobby' : 'start'); lobbyList(); if (net) paintLobby(); else (code && SD.name ? $('njoin') : code || !SD.name ? $('nname') : $('nl1')).focus(); claudeRoom(); }
+function closeOnline() { onl().hidden = true; scan.stop(); document.activeElement && document.activeElement.blur(); }
 const NET_ERR = {
   noroom: 'This page can’t reach the live room. You need to be signed in to Claude, and the owner has to invite you by email. A plain public link is not enough.', slow: 'No answer. Check your connection and try again.',
   'peer-unavailable': 'No race with that code. Check it with whoever made the race.', 'unavailable-id': 'That code is taken. Try again.', nolib: 'Could not load the online part. Check your connection.', network: 'Could not reach the matchmaking service. Check your connection.',
-  'browser-incompatible': 'This browser does not support direct connections.', hostleft: 'The host left, so the race room closed.', full: 'That race is full. Eight riders is the limit.'
+  'browser-incompatible': 'This browser does not support direct connections.', hostleft: 'The host left, so the race room closed.', full: 'That one is full. Eight riders is the limit.'
 };
 async function netConnect(host) {
   if (netBusy) return; const name = cleanName($('nname').value); if (!name) { netMsg = 'Type a rider name first.'; netShow('start'); $('nname').focus(); return; } SD.name = name; store.save();
@@ -2217,26 +2240,26 @@ async function netConnect(host) {
   netBusy = 1; netMsg = ''; netShow('start'); for (const i of ['nmake', 'njoin']) $(i).disabled = true; $(host ? 'nmake' : 'njoin').textContent = 'Connecting'; let n = null;
   try {
     n = await (inClaude() ? RoomNet.open(code) : PeerNet.open(code, host)); netCfg = host ? { t: opt.track, l: Math.min(opt.laps, 5), ph: 'lobby', r: 0, o: [] } : null; n.set({ n: name, b: opt.bike, s: null, f: 0, lp: 0, rd: 0, st: 'lobby', ...(host ? { h: 1, c: netCfg } : {}) });
-    if (!host) { const t0 = Date.now(); while (!hostOf(n.peers())) { if (n.dead) throw new Error(n.dead); if (Date.now() - t0 > 7000) throw new Error('peer-unavailable'); await new Promise(r => setTimeout(r, 120)); } if (n.peers().length > NET_MAX + 4) throw new Error('full'); }
-    net = n; net.isHost = host; netRaceId = 0; hostGone = 0; if (!host) { const c = readCfg(); netRaceId = c && c.ph !== 'lobby' ? c.r : 0; } netShow('lobby'); paintLobby(); if (host) try { history.replaceState(null, '', '#join-' + code); } catch (e) { }
+    if (!host) { const t0 = Date.now(); while (!hostOf(n.peers())) { if (n.dead) throw new Error(n.dead); if (Date.now() - t0 > 7000) throw new Error('peer-unavailable'); await new Promise(r => setTimeout(r, 120)); } if (n.dead) throw new Error(n.dead); if (n.peers().length > NET_MAX) throw new Error('full'); }
+    scan.stop(); net = n; net.isHost = host; netRaceId = 0; hostGone = 0; if (!host) { const c = readCfg(); netRaceId = c && c.ph !== 'lobby' ? c.r : 0; } netShow('lobby'); paintLobby(); if (host) try { history.replaceState(null, '', '#join-' + code); } catch (e) { }
   } catch (e) { n && n.leave(); netMsg = NET_ERR[e.message] || (e.code && NET_ERR[e.code]) || 'Could not connect. Try again.'; netShow('start'); }
-  netBusy = 0; for (const i of ['nmake', 'njoin']) $(i).disabled = false; $('nmake').textContent = 'Create a race'; $('njoin').textContent = 'Join';
+  netBusy = 0; for (const i of ['nmake', 'njoin']) $(i).disabled = false; $('nmake').textContent = 'Create'; $('njoin').textContent = 'Join';
 }
-function netLeave(msg) { if (net) net.leave(); net = null; netCfg = null; netMsg = msg || ''; if (/^#join-/.test(location.hash)) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } if (G.race && G.race.net) { G.race = null; toMenu(); } if (!onl().hidden || msg) { onl().hidden = false; $('nname').value = SD.name || ''; netShow('start'); } }
-function readCfg() { if (!net) return null; const h = hostOf(net.peers()); if (!h) return null; const c = h.p.c; return { host: h, t: TRACKS.some(t => t.id === c.t) ? c.t : 'pine', l: num(c.l, 1, 5, 2) | 0, ph: c.ph === 'load' || c.ph === 'go' ? c.ph : 'lobby', r: num(c.r, 0, 1e6) | 0, o: Array.isArray(c.o) ? c.o.filter(x => typeof x === 'string').slice(0, NET_MAX) : [] }; }
+function netLeave(msg) { lobbySay({ lb: null, lt: null, lr: null }); if (net) net.leave(); net = null; netCfg = null; netMsg = msg || ''; if (/^#(join|lobby)-/.test(location.hash)) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } if (G.race && G.race.net) { G.race = null; toMenu(); } if (!onl().hidden || msg) { onl().hidden = false; $('nname').value = SD.name || ''; netShow('start'); lobbyList(); } }
+function readCfg() { if (!net) return null; const h = hostOf(net.peers()); if (!h) return null; const c = h.p.c; return { host: h, t: TRACKS.some(t => t.id === c.t) ? c.t : 'pine', l: num(c.l, 1, 5, 2) | 0, ph: c.ph === 'load' || c.ph === 'go' ? c.ph : 'lobby', r: num(c.r, 0, 1e6) | 0, cd: num(c.cd, 0, 99) | 0, o: Array.isArray(c.o) ? c.o.filter(x => typeof x === 'string').slice(0, NET_MAX) : [] }; }
 function hostSet(o) { netCfg = { ...netCfg, ...o }; net.set({ c: netCfg }); paintLobby(); }
-function hostStart() { if (!net || !net.isHost) return; const ids = net.peers().sort((a, b) => a.me ? -1 : b.me ? 1 : a.id < b.id ? -1 : 1).slice(0, NET_MAX).map(p => p.id); net.t0 = performance.now(); hostSet({ ph: 'load', r: netCfg.r + 1, o: ids }); }
+function hostStart() { if (!net || !net.isHost) return; const ids = net.peers().sort((a, b) => a.me ? -1 : b.me ? 1 : a.id < b.id ? -1 : 1).slice(0, NET_MAX).map(p => p.id); net.t0 = performance.now(); net.goAt = 0; hostSet({ ph: 'load', r: netCfg.r + 1, o: ids, cd: 0 }); }
 let lobbySig = ''; function paintLobby() {
-  if (!net) return; const c = readCfg(), ps = net.peers(), h = !!net.isHost; const sig = JSON.stringify([c && [c.t, c.l, c.ph, c.r], ps.map(p => [p.id, p.p.n, p.p.b, p.p.st, p.p.h]), h]); if (sig === lobbySig && $('nriders').children.length) return; lobbySig = sig;
-  $('ncodeb').textContent = net.code.toUpperCase(); $('ncopy').hidden = inClaude() || !/^https?:/.test(location.protocol); const L = $('nriders'); L.textContent = ''; L.className = ps.length > 4 ? 'many' : ''; for (const p of ps) { const r = el('li'), sp = specOf(p.p.b) || BIKES[1], d = el('i'); d.style.background = sp.col.main; r.append(d, el('b', '', cleanName(p.p.n) || 'Rider'), el('span', '', (p.me ? 'You' : '') + (p.p.h === 1 ? (p.me ? ', host' : 'Host') : '') + (p.p.st === 'race' ? (p.me || p.p.h === 1 ? ', racing' : 'Racing') : ''))); L.append(r); }
+  if (!net) return; const c = readCfg(), ps = net.peers(), h = !!net.isHost; const sig = JSON.stringify([c && [c.t, c.l, c.ph, c.r], ps.map(p => [p.id, p.p.n, p.p.b, p.p.st, p.p.h]), h, c && c.cd, net.open]); if (sig === lobbySig && $('nriders').children.length) return; lobbySig = sig;
+  $('ncodeb').textContent = net.open ? 'Lobby ' + net.open : net.code.toUpperCase(); $('ncodel').textContent = net.open ? ps.length + ' of ' + NET_MAX + ' riders' : 'Race code'; $('nstartb').textContent = net.open ? 'Start now' : 'Start race'; $('ncopy').hidden = inClaude() || !/^https?:/.test(location.protocol); const L = $('nriders'); L.textContent = ''; L.className = ps.length > 4 ? 'many' : ''; for (const p of ps) { const r = el('li'), sp = specOf(p.p.b) || BIKES[1], d = el('i'); d.style.background = sp.col.main; r.append(d, el('b', '', cleanName(p.p.n) || 'Rider'), el('span', '', (p.me ? 'You' : '') + (p.p.h === 1 ? (p.me ? ', host' : 'Host') : '') + (p.p.st === 'race' ? (p.me || p.p.h === 1 ? ', racing' : 'Racing') : ''))); L.append(r); }
   const T = $('ntrack'), S = $('nlaps'); if (!T.children.length) for (const t of TRACKS) T.append(new Option(t.name, t.id)); if (c) { if (document.activeElement !== T) T.value = c.t; S.value = String(c.l); } T.disabled = S.disabled = !h; $('nstartb').hidden = !h; const racing = ps.filter(p => p.p.st === 'race').length;
-  $('nwait').textContent = !c ? 'Looking for the host' : h ? (ps.length < 2 ? 'Give a friend the code. You can start once they show up here.' : racing ? racing + (racing === 1 ? ' rider is' : ' riders are') + ' still racing. Starting now would cut that race short.' : 'Everyone here? Start when you are ready.') : c.ph !== 'lobby' && !c.o.includes(net.id) ? 'A race is running. You are in the next one.' : 'Waiting for ' + (cleanName(c.host.p.n) || 'the host') + ' to start the race.'; $('nstartb').disabled = ps.length < 2;
+  $('nwait').textContent = net.open ? !c ? 'Joining' : ps.length < 2 ? 'Waiting for another rider. The race starts by itself once two are here.' : c.ph !== 'lobby' && !c.o.includes(net.id) ? 'A race is running. You are in the next one.' : racing ? 'Waiting for the last riders to finish.' : c.cd > 0 ? 'Race starts in ' + c.cd + ' s' : 'Getting ready to race' : !c ? 'Looking for the host' : h ? (ps.length < 2 ? 'Give a friend the code. You can start once they show up here.' : racing ? racing + (racing === 1 ? ' rider is' : ' riders are') + ' still racing. Starting now would cut that race short.' : 'Everyone here? Start when you are ready.') : c.ph !== 'lobby' && !c.o.includes(net.id) ? 'A race is running. You are in the next one.' : 'Waiting for ' + (cleanName(c.host.p.n) || 'the host') + ' to start the race.'; $('nstartb').disabled = ps.length < 2;
 }
 /* called every frame, in the menu too */
 function netTick(now) {
-  if (!net) return; if (net.dead) { const inRace = G.race && G.race.net && !G.over; if (!inRace) return netLeave(NET_ERR[net.dead] || 'The connection to the race room was lost.'); if (!G.race.lost) { G.race.lost = 1; pop('Connection lost. Finish your race', 'small'); } }
+  if (!net) return; if (net.open && lobbyTick(now)) return; if (net.dead) { const inRace = G.race && G.race.net && !G.over; if (!inRace && net.open) return; if (!inRace) return netLeave(NET_ERR[net.dead] || 'The connection to the race room was lost.'); if (!G.race.lost) { G.race.lost = 1; pop('Connection lost. Finish your race', 'small'); } }
   const R = G.race && G.race.net ? G.race : null, c = readCfg(); net.fast = !!R;
-  if (!c && !net.isHost) { hostGone = hostGone || now; if (now - hostGone > 4000 && !R) return netLeave(NET_ERR.hostleft); } else hostGone = 0;
+  if (!c && !net.isHost && !net.open) { hostGone = hostGone || now; if (now - hostGone > 4000 && !R) return netLeave(NET_ERR.hostleft); } else hostGone = 0;
   if (c && c.ph !== 'lobby' && c.r > netRaceId && c.o.includes(net.id) && !G.busy) { netRaceId = c.r; startNetRace(c); return; }
   if (net.isHost && netCfg.ph === 'load') { const ps = net.peers(), left = netCfg.o.filter(id => { const p = ps.find(q => q.id === id); return p && p.p.rd !== netCfg.r; }); if (!left.length || performance.now() - net.t0 > 40000) hostSet({ ph: 'go' }); }
   if (R && R.hold && c && c.r === R.rid && c.ph === 'go') { R.hold = false; txt('waitm', ''); $('waitm').hidden = true; }
@@ -2280,12 +2303,52 @@ function netEase(b, dt) {
 function netFinish() { const me = G.me; net && net.set({ f: r3(me.fin), lp: r3(Math.min(...me.laps)), st: 'done' }); }
 function netLap() { const me = G.me; net && net.set({ lp: r3(Math.min(...me.laps)) }); }
 /* from the results screen: back to the lobby together */
-function backToLobby() { if (!net) { G.race = null; toMenu(); return; } net.set({ st: 'lobby', s: null }); if (net.isHost && netCfg.ph === 'go') hostSet({ ph: 'lobby' }); G.race = null; toMenu(1); openOnline(); }
+function backToLobby() { if (!net) { G.race = null; toMenu(); return; } net.set({ st: 'lobby', s: null }); if (net.isHost && netCfg.ph === 'go') hostSet({ ph: 'lobby', ...(net.open ? { t: nextTrack(netCfg.t) } : {}) }); G.race = null; toMenu(1); openOnline(); }
 
 $('onb').onclick = () => openOnline(); $('nclose').onclick = closeOnline; $('nmake').onclick = () => netConnect(true); $('njoin').onclick = () => netConnect(false); $('nleave').onclick = () => netLeave(); $('nstartb').onclick = hostStart;
 $('ntrack').onchange = e => hostSet({ t: e.target.value }); $('nlaps').onchange = e => hostSet({ l: +e.target.value }); $('ncode').onkeydown = e => { if (e.key === 'Enter') netConnect(false); }; $('nname').onkeydown = e => { if (e.key === 'Enter') ($('ncode').value ? $('ncode') : $('nmake')).focus(); };
-$('ncopy').onclick = async () => { const u = location.href.split('#')[0] + '#join-' + net.code; let ok = 1; try { await navigator.clipboard.writeText(u); } catch (e) { ok = 0; } $('ncopy').textContent = ok ? 'Copied' : 'Copy failed, use the code'; setTimeout(() => $('ncopy').textContent = 'Copy invite link', 1800); };
+$('ncopy').onclick = async () => { const u = location.href.split('#')[0] + (net.open ? '#lobby-' + net.open : '#join-' + net.code); let ok = 1; try { await navigator.clipboard.writeText(u); } catch (e) { ok = 0; } $('ncopy').textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(() => $('ncopy').textContent = 'Copy invite link', 1800); };
 addEventListener('pagehide', () => { if (net) net.leave(); });
+
+/* ================= open lobbies =================
+   the first rider in runs the lobby. races start on a countdown once two are here, and nobody can hold the rest up */
+const nextTrack = t => { const a = TRACKS.filter(q => q.id !== t); return a[Math.random() * a.length | 0].id; };
+function lobbyList() {
+  const L = $('nlist'); if (!L.children.length) for (let k = 1; k <= LOBBIES; k++) { const r = el('li'), b = el('button', 'bt', 'Join'); b.id = 'nl' + k; b.setAttribute('aria-label', 'Join lobby ' + k); b.onclick = () => lobbyJoin(k); r.append(el('b', '', 'Lobby ' + k), el('span'), el('em'), b); L.append(r); }
+  const paint = () => { for (let k = 1; k <= LOBBIES; k++) { const i = scan.info[k], r = L.children[k - 1], t = i && TRACKS.find(q => q.id === i.t); r.children[1].textContent = !i ? scan.info.err ? 'Can’t check' : 'Checking' : i.n ? (t ? t.name : '') + (i.r ? ', racing now' : ', waiting') : 'Empty'; r.children[2].textContent = (i ? i.n : 0) + ' / ' + NET_MAX; const f = i && i.n >= NET_MAX; r.classList.toggle('on', !!(i && i.n)); r.lastChild.disabled = !!netBusy || !!f; if (netBusy !== k) r.lastChild.textContent = f ? 'Full' : 'Join'; } };
+  paint(); lobbyList.paint = paint; if (!net && !netBusy) scan.start(paint);
+}
+async function lobbyJoin(k, again) {
+  if (netBusy || net || k < 1 || k > LOBBIES) return; const name = cleanName($('nname').value || SD.name); if (!name) { netMsg = 'Type a rider name first.'; netShow('start'); $('nname').focus(); return; } SD.name = name; store.save();
+  netBusy = k; netMsg = again ? 'The rider running the lobby left. Joining again.' : ''; scan.stop(); netShow('start'); for (const i of ['nmake', 'njoin']) $(i).disabled = true; lobbyList(); $('nl' + k).textContent = 'Joining'; let n = null;
+  try {
+    if (again) await pause(200 + Math.random() * 1300); n = await lobbyNet(k); const host = !!n.host; netCfg = host ? { t: nextTrack(''), l: 2, ph: 'lobby', r: 0, o: [], cd: 0 } : null; n.set({ n: name, b: opt.bike, s: null, f: 0, lp: 0, rd: 0, st: 'lobby', ...(host ? { h: 1, c: netCfg } : {}) });
+    if (!host && !inClaude()) { const t0 = Date.now(); while (!hostOf(n.peers())) { if (n.dead) throw new Error(n.dead); if (Date.now() - t0 > 7000) throw new Error('slow'); await pause(120); } }
+    if (n.dead) throw new Error(n.dead); net = n; net.open = k; net.isHost = host; net.at = performance.now(); hostGone = 0; const c = readCfg(); netRaceId = c && c.ph !== 'lobby' ? c.r : 0; netMsg = ''; netShow('lobby'); lobbySig = ''; paintLobby(); try { history.replaceState(null, '', '#lobby-' + k); } catch (e) { }
+  } catch (e) { n && n.leave(); netMsg = e.message === 'slow' ? 'Lobby ' + k + ' is not answering. Try another one.' : NET_ERR[e.message] || (e.code && NET_ERR[e.code]) || 'Could not connect. Try again.'; netShow('start'); }
+  netBusy = 0; for (const i of ['nmake', 'njoin']) $(i).disabled = false; lobbyList();
+}
+/* the runner of the lobby left: find or become the new one */
+function lobbyAgain() { const k = net.open; net.leave(); net = null; netCfg = null; if (G.race && G.race.net) { G.race = null; toMenu(1); } openOnline(); lobbyJoin(k, 1); }
+/* every frame while in an open lobby. true means the connection was swapped, so stop there */
+function lobbyTick(now) {
+  const R = G.race && G.race.net ? G.race : null, me = G.me, ps = net.peers().filter(p => p.p && p.p.n);
+  if (net.dead) { if (net.dead === 'full') { netLeave(NET_ERR.full); return true; } if (!R || G.over && now - (R.overAt = R.overAt || now) > 12000) { lobbyAgain(); return true; } }
+  if (inClaude() && !net.dead) { // nobody owns a room here, so the riders agree on one: the lowest id
+    const hs = ps.filter(p => p.p.h === 1).sort((a, b) => a.id < b.id ? -1 : 1), id = net.id; if (id) { if (hs.length > 1 && net.isHost && hs[0].id !== id) { net.isHost = false; netCfg = null; net.set({ h: null, c: null }); }
+      if (!hs.length) { net.noH = net.noH || now; const first = ps.map(p => p.id).sort()[0]; if (now - net.noH > 1200 && first === id && now - net.at > 1200) { net.isHost = true; netCfg = net.last ? { ...net.last } : { t: nextTrack(''), l: 2, ph: 'lobby', r: 0, o: [], cd: 0 }; net.set({ h: 1, c: netCfg }); } } else { net.noH = 0; const c = hs[0].p.c; if (c && c.t) net.last = { t: c.t, l: c.l, ph: c.ph, r: c.r, o: c.o, cd: 0 }; } }
+    const c = readCfg(); lobbySay({ lb: net.open, lt: net.isHost && c ? c.t : null, lr: net.isHost && c && c.ph !== 'lobby' ? 1 : null });
+  }
+  if (net.isHost && !net.dead) {
+    const racing = ps.some(p => p.p.st === 'race'); if (netCfg.ph === 'go' && !R && !racing) hostSet({ ph: 'lobby', t: nextTrack(netCfg.t) });
+    if (netCfg.ph === 'lobby') { if (ps.length < 2 || racing) { net.goAt = 0; if (netCfg.cd) hostSet({ cd: 0 }); } else { net.goAt = net.goAt || now + 20000; if (ps.length >= NET_MAX) net.goAt = Math.min(net.goAt, now + 6000); const s = Math.max(0, Math.ceil((net.goAt - now) / 1000)); if (s <= 0) hostStart(); else if (s !== netCfg.cd) hostSet({ cd: s }); } }
+  }
+  if (R && R.go) { // the slowest rider gets 45 seconds after the winner, so a parked bike never blocks the lobby
+    if (!me.fin && (R.done.length || R.t > 200 * R.laps)) { R.endAt = R.endAt || now + 45000; const s = Math.ceil((R.endAt - now) / 1000); if (s <= 10 && s !== R.endS) { R.endS = s; if (s > 0) pop('Race ends in ' + s, 'small'); } if (s <= 0) { backToLobby(); return true; } }
+    if (me.fin && G.over) { R.overAt = R.overAt || now; if (now - R.overAt > 15000 && !$('res').hidden) { backToLobby(); return true; } }
+  }
+  return false;
+}
 
 /* ================= leaderboard: fastest laps from everyone who plays, kept in the site owner's Supabase =================
    the address and public key live in leaderboard-config.js next to the page. without them the board shows this device's laps */
@@ -2303,7 +2366,7 @@ const lbId = () => { try { const o = localStorage.getItem('loam-mx-id'); if (o) 
 /* send any best lap the board has not seen. only after the player has picked a name to post under */
 async function lbSend(only) {
   const s = lb(); if (!s.on || !SD.lbName) return null; SD.sent = SD.sent || {}; let out = null;
-  for (const t of only ? [only] : TRACKS.map(t => t.id)) { const b = SD.best[t]; if (!b) continue; const ms = Math.round(b.t * 1000), sig = ms + '|' + SD.lbName; if (SD.sent[t] === sig) continue; try { const r = await lbCall('loam_submit', { p_track: t, p_player: lbId(), p_name: SD.lbName, p_ms: ms, p_bike: b.bike }); SD.sent[t] = sig; store.save(); if (t === only) out = r; } catch (e) { if (e.status === 400) { SD.sent[t] = sig; store.save(); } if (only) out = { err: e.message, status: e.status }; } }
+  for (const t of only ? [only] : TRACKS.map(t => t.id)) { const b = SD.best[t]; if (!b) continue; const ms = Math.round(b.t * 1000), sig = ms + '|' + SD.lbName + '|b2'; if (SD.sent[t] === sig) continue; try { const r = await lbCall('loam_submit', { p_track: t, p_player: lbId(), p_name: SD.lbName, p_ms: ms, p_bike: b.bike, p_layout: LAYOUT }); SD.sent[t] = sig; store.save(); if (t === only) out = r; } catch (e) { if (e.status === 400) { SD.sent[t] = sig; store.save(); } if (only) out = { err: e.message, status: e.status }; } }
   return out;
 }
 /* called when a lap beats this device's best */
@@ -2320,8 +2383,8 @@ async function lbShow() {
   const s = lb(), id = s.track, n = ++s.n, mine = SD.best[id], own = mine ? [{ pos: 1, name: SD.lbName || 'You', ms: mine.t * 1000, bike: mine.bike, me: true }] : []; $('lbagain').hidden = true; $('lbform').hidden = !s.on || !!SD.lbName && !s.edit; $('lbas').hidden = !s.on || !SD.lbName || !!s.edit; $('lbwho').textContent = SD.lbName || '';
   if (!s.on) { lbRows(own, s.bad || 'The online board is not set up on this page, so this only shows the laps saved on this device.' + (mine ? '' : ' No lap here yet.')); return; }
   lbRows([], 'Loading laps'); await lbSend(id); if (n !== s.n) return;
-  try { const r = await lbCall('loam_top', { p_track: id, p_player: lbId() }); if (n !== s.n) return; const rows = (r && r.rows || []).filter(q => q && q.ms > 0); lbRows(rows, rows.length ? '' : 'No laps on this track yet. Set the first one.'); lbSend().then(lbRecords); }
-  catch (e) { if (n !== s.n) return; lbRows(own, e.status === 404 ? 'The leaderboard script has not been run in Supabase yet.' : e.status === 401 || e.status === 403 ? 'Supabase turned down the key in leaderboard-config.js.' : 'Could not reach the leaderboard. Your lap is saved here and will be sent next time.'); $('lbagain').hidden = false; }
+  try { const r = await lbCall('loam_top', { p_track: id, p_player: lbId(), p_name: SD.lbName || '' }); if (n !== s.n) return; const rows = (r && r.rows || []).filter(q => q && q.ms > 0); lbRows(rows, rows.length ? '' : 'No laps on this track yet. Set the first one.'); lbSend().then(lbRecords); }
+  catch (e) { if (n !== s.n) return; lbRows(own, e.status === 404 ? 'The newest leaderboard script has not been run in Supabase yet.' : e.status === 401 || e.status === 403 ? 'Supabase turned down the key in leaderboard-config.js.' : 'Could not reach the leaderboard. Your lap is saved here and will be sent next time.'); $('lbagain').hidden = false; }
 }
 function lbSaveName() { const v = cleanName($('lbname').value); if (!v) { $('lbname').focus(); $('lbnote').hidden = false; $('lbnote').textContent = 'Type a rider name first.'; return; } SD.lbName = v; if (!SD.name) SD.name = v; store.save(); lb().edit = 0; lbShow(); }
 $('lbopen').onclick = () => lbOpen(); $('lbres').onclick = () => lbOpen(track.def.id); $('lbtrack').onchange = e => { lb().track = e.target.value; lbShow(); }; $('lbsave').onclick = lbSaveName; $('lbname').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); lbSaveName(); } }; $('lbagain').onclick = lbShow; $('lbedit').onclick = () => { lb().edit = 1; $('lbform').hidden = false; $('lbas').hidden = true; $('lbname').focus(); $('lbname').select(); };
